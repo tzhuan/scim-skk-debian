@@ -1,0 +1,16 @@
+Source: scim-skk
+Section: utils
+Priority: optional
+Maintainer: Ikuya Awashiro <ikuya@oooug.jp>
+Build-Depends: debhelper (>= 4.0.0), dpatch (>= 1.11),  scim (>= 1.3), scim-dev (>= 1.3), gettext, autotools-dev, pkg-config
+Standards-Version: 3.6.2
+
+Package: scim-skk
+Architecture: any
+Depends: ${shlibs:Depends}, skkdic, scim (<< 1.5), im-switch
+Description: SCIM IMEngine module like SKK input method
+ Smart Common Input Method platform (SCIM) is an input method server
+ and a development platform to make Input Method developers' lives
+ easier.
+ skk is simple and secure input method in Japanese.
+ scim-skk comes to be able to input it like skk. 

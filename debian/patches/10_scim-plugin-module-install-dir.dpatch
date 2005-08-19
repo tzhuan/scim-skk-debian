@@ -1,0 +1,49 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 20_scim-plugin-module-install-dir.dpatch by Ikuya Awashiro <ikuya@oooug.jp>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: No description.
+
+@DPATCH@
+diff -urNad scim-skk-0.2.0/src/Makefile.am /tmp/dpep.cbMysD/scim-skk-0.2.0/src/Makefile.am
+--- scim-skk-0.2.0/src/Makefile.am	2005-05-15 14:55:12.615362040 +0000
++++ /tmp/dpep.cbMysD/scim-skk-0.2.0/src/Makefile.am	2005-05-15 14:57:16.097589888 +0000
+@@ -15,7 +15,7 @@
+ 	scim_skk_keybind.h \
+ 	scim_skk_prefs.h
+ 
+-moduledir = @SCIM_MODULEDIR@/IMEngine
++moduledir = @SCIM_MODULEDIR@/`pkg-config --variable=scim_binary_version scim`/IMEngine 
+ module_LTLIBRARIES = skk.la
+ 
+ skk_la_SOURCES = \
+@@ -40,7 +40,7 @@
+ SETUP_MODULE = skk-imengine-setup.la
+ endif
+ 
+-setupmoduledir           = @SCIM_MODULEDIR@/SetupUI
++setupmoduledir           = @SCIM_MODULEDIR@/`pkg-config --variable=scim_binary_version scim`/SetupUI
+ setupmodule_LTLIBRARIES  = $(SETUP_MODULE)
+ 
+ skk_imengine_setup_la_SOURCES = scim_skk_imengine_setup.cpp
+diff -urNad scim-skk-0.2.0/src/Makefile.in /tmp/dpep.cbMysD/scim-skk-0.2.0/src/Makefile.in
+--- scim-skk-0.2.0/src/Makefile.in	2005-05-15 14:55:12.616361888 +0000
++++ /tmp/dpep.cbMysD/scim-skk-0.2.0/src/Makefile.in	2005-05-15 14:57:55.294631032 +0000
+@@ -268,7 +268,7 @@
+ 	scim_skk_keybind.h \
+ 	scim_skk_prefs.h
+ 
+-moduledir = @SCIM_MODULEDIR@/IMEngine
++moduledir = @SCIM_MODULEDIR@/`pkg-config --variable=scim_binary_version scim`/IMEngine
+ module_LTLIBRARIES = skk.la
+ skk_la_SOURCES = \
+ 	scim_skk_imengine.cpp \
+@@ -287,7 +287,7 @@
+ 	@SCIM_LIBS@
+ 
+ @SCIM_BUILD_SETUP_TRUE@SETUP_MODULE = skk-imengine-setup.la
+-setupmoduledir = @SCIM_MODULEDIR@/SetupUI
++setupmoduledir = @SCIM_MODULEDIR@/`pkg-config --variable=scim_binary_version scim`/SetupUI
+ setupmodule_LTLIBRARIES = $(SETUP_MODULE)
+ skk_imengine_setup_la_SOURCES = scim_skk_imengine_setup.cpp
+ skk_imengine_setup_la_CFLAGS = @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@ @SCIM_DEBUG_FLAGS@
