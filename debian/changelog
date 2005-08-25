@@ -1,7 +1,13 @@
+scim-skk (0.3.0-8) unstable; urgency=low
+
+  * debian/im-switch/scim-skk: Quoted DEPENDS line. 
+
+ -- Ikuya Awashiro <ikuya@oooug.jp>  Thu, 25 Aug 2005 13:59:23 +0000
+
 scim-skk (0.3.0-7) unstable; urgency=low
 
   * debian/control: correct wrong Description.
-  * closes: #323400 (ITP)
+  * closes: bug#323400 (ITP)
   * fixed some mistakes.
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Fri, 19 Aug 2005 05:12:17 +0000
