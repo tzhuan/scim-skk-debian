@@ -60,7 +60,7 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/codeset.m4 \
 	$(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
-mkinstalldirs = $(install_sh) -d
+mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_HEADER = $(top_builddir)/config.h
 CONFIG_CLEAN_FILES =
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
@@ -81,10 +81,11 @@ skk_imengine_setup_la_OBJECTS = $(am_skk_imengine_setup_la_OBJECTS)
 @SCIM_BUILD_SETUP_TRUE@am_skk_imengine_setup_la_rpath = -rpath \
 @SCIM_BUILD_SETUP_TRUE@	$(setupmoduledir)
 skk_la_LIBADD =
-am_skk_la_OBJECTS = skk_la-scim_skk_lookup_table.lo \
-	skk_la-scim_skk_imengine.lo skk_la-scim_skk_automaton.lo \
-	skk_la-scim_skk_dictionary.lo skk_la-scim_skk_core.lo \
-	skk_la-scim_skk_keybind.lo skk_la-conv_table.lo
+am_skk_la_OBJECTS = skk_la-scim_skk_config.lo \
+	skk_la-scim_skk_lookup_table.lo skk_la-scim_skk_imengine.lo \
+	skk_la-scim_skk_automaton.lo skk_la-scim_skk_dictionary.lo \
+	skk_la-scim_skk_core.lo skk_la-scim_skk_keybind.lo \
+	skk_la-conv_table.lo
 skk_la_OBJECTS = $(am_skk_la_OBJECTS)
 DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)
 depcomp = $(SHELL) $(top_srcdir)/depcomp
@@ -255,13 +256,14 @@ AM_CPPFLAGS = \
 	-DSCIM_SKK_LOCALEDIR=\"$(datadir)/locale\" \
 	-DSCIM_ICONDIR=\"@SCIM_ICONDIR@\"
 
-INCLUDE = \
+INCLUDES = \
 	-I$(top_builddir) \
 	-I$(top_srcdir) \
 	-I$(top_srcdir)/src 
 
 noinst_HEADERS = \
 	conv_table.h \
+	scim_skk_config.h \
 	scim_skk_lookup_table.h \
 	scim_skk_automaton.h \
 	scim_skk_imengine.h \
@@ -273,6 +275,7 @@ noinst_HEADERS = \
 moduledir = @SCIM_MODULEDIR@/IMEngine
 module_LTLIBRARIES = skk.la
 skk_la_SOURCES = \
+	scim_skk_config.cpp \
 	scim_skk_lookup_table.cpp \
 	scim_skk_imengine.cpp \
 	scim_skk_automaton.cpp \
@@ -404,6 +407,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_imengine_setup_la-scim_skk_imengine_setup.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_la-conv_table.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_la-scim_skk_automaton.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_la-scim_skk_config.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_la-scim_skk_core.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_la-scim_skk_dictionary.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/skk_la-scim_skk_imengine.Plo@am__quote@
@@ -437,6 +441,13 @@ skk_imengine_setup_la-scim_skk_imengine_setup.lo: scim_skk_imengine_setup.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='scim_skk_imengine_setup.cpp' object='skk_imengine_setup_la-scim_skk_imengine_setup.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(skk_imengine_setup_la_CXXFLAGS) $(CXXFLAGS) -c -o skk_imengine_setup_la-scim_skk_imengine_setup.lo `test -f 'scim_skk_imengine_setup.cpp' || echo '$(srcdir)/'`scim_skk_imengine_setup.cpp
+
+skk_la-scim_skk_config.lo: scim_skk_config.cpp
+@am__fastdepCXX_TRUE@	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(skk_la_CXXFLAGS) $(CXXFLAGS) -MT skk_la-scim_skk_config.lo -MD -MP -MF "$(DEPDIR)/skk_la-scim_skk_config.Tpo" -c -o skk_la-scim_skk_config.lo `test -f 'scim_skk_config.cpp' || echo '$(srcdir)/'`scim_skk_config.cpp; \
+@am__fastdepCXX_TRUE@	then mv -f "$(DEPDIR)/skk_la-scim_skk_config.Tpo" "$(DEPDIR)/skk_la-scim_skk_config.Plo"; else rm -f "$(DEPDIR)/skk_la-scim_skk_config.Tpo"; exit 1; fi
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='scim_skk_config.cpp' object='skk_la-scim_skk_config.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(skk_la_CXXFLAGS) $(CXXFLAGS) -c -o skk_la-scim_skk_config.lo `test -f 'scim_skk_config.cpp' || echo '$(srcdir)/'`scim_skk_config.cpp
 
 skk_la-scim_skk_lookup_table.lo: scim_skk_lookup_table.cpp
 @am__fastdepCXX_TRUE@	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(skk_la_CXXFLAGS) $(CXXFLAGS) -MT skk_la-scim_skk_lookup_table.lo -MD -MP -MF "$(DEPDIR)/skk_la-scim_skk_lookup_table.Tpo" -c -o skk_la-scim_skk_lookup_table.lo `test -f 'scim_skk_lookup_table.cpp' || echo '$(srcdir)/'`scim_skk_lookup_table.cpp; \

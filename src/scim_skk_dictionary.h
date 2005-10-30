@@ -23,24 +23,28 @@
 #include <map>
 #include <list>
 
+#define Uses_SCIM_ICONV
 #include <scim.h>
 
 #include "scim_skk_lookup_table.h"
 
 using namespace scim;
 
+namespace scim_skk {
 
-typedef std::map<WideString, std::list<CandPair> > DictCache;
+class DictBase;
+class UserDict;
 
-class SKKDictBase;
-class SKKUserDict;
+class DictCache;
 
 class SKKDictionary
 {
-    std::list<SKKDictBase*> m_sysdicts;
-    SKKUserDict *m_userdict;
+    IConvert *m_converter;
 
-    DictCache m_cache;
+    std::list<DictBase*> m_sysdicts;
+    UserDict *m_userdict;
+
+    DictCache *m_cache;
 public:
     SKKDictionary  (void);
     ~SKKDictionary (void);
@@ -53,6 +57,15 @@ public:
 
     void lookup (const WideString &key, const bool okuri,
                  SKKCandList &result);
-    void write (const WideString &key, const CandPair &data);
+    void write (const WideString &key, const CandEnt &ent);
+    void extract_numbers (const WideString &key,
+                          std::list<WideString> &result,
+                          WideString &newkey);
+    bool number_conversion (const std::list<WideString> &numbers,
+                            const WideString &cand,
+                            WideString &result);
 };
+
+} /* namespace scim_skk */
+
 #endif

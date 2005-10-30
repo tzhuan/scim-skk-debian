@@ -1,3 +1,54 @@
+2005-10-21  Takuro Ashie <ashie@homa.ne.jp>
+
+	* po/ja.po: Add missing colon.
+
+2005-10-21  Takuro Ashie <ashie@homa.ne.jp>
+
+	* src/scim_skk_imengine_setup.cpp:
+	Fix a compile time warning.
+	Remove needless padding.
+
+2005-10-19  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_lookup_table.h: modify the prototype form of
+	get_annot_string. Thanks to Mike Fabian.
+
+2005-10-17  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_config: use global variable in a namespace instead
+	of struct.
+
+2005-10-13  Jun Mukai  <mukai@jmuk.org>
+
+	* src/*: global variables are now static or blocked in namespace
+	`scim_skk'.
+	* src/*: using namespace `scim-skk' again.
+
+2005-10-11  Jun Mukai  <mukai@jmuk.org>
+
+	* src/*: using namespace `scim_skk'. Thanks to zoe.
+
+2005-10-10  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_dictionary.cpp: Fix a bug that inappropriate entry
+	key including numbers when commiting string does not include number
+	signs.
+
+2005-10-07  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_dictionary.cpp (lookup): Fix a bug that confuse #4
+	and #5. Add conversion without number translation.
+
+2005-10-06  Jun Mukai  <mukai@jmuk.org>
+	* src/scim_skk_looup_table.h: change the classname from CandPair
+	to CandEnt for learning with number conversions.  
+	* src/scim_skk_dictionary.cpp: Fix bugs with number conversions.
+
+2005-09-13  Takuro Ashie  <ashie@homa.ne.jp>
+
+	* src/scim_skk_dictionary.cpp: Fix a bug that scim-skk clashes when
+	there is no dictionary. Thanks DAIRIKI-san.
+
 2005-06-25  Jun Mukai  <mukai@jmuk.org>
 
 	* src/scim_skk_imengine_setup.cpp: add color button to setup
