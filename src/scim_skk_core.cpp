@@ -27,9 +27,7 @@
 
 using namespace scim_skk;
 
-static void convert_char_to_wide         (const int c,
-                                          WideString &result,
-                                          bool space = true);
+static void convert_char_to_wide         (const char c, WideString &result);
 static void convert_hiragana_to_katakana (const WideString &hira,
                                           WideString &kata,
                                           bool half = false);
@@ -37,9 +35,12 @@ static void convert_hiragana_to_katakana (const WideString &hira,
 static int skk_key_mask = SCIM_KEY_ControlMask | SCIM_KEY_AltMask;
 
 
+
 SKKCore::SKKCore      (KeyBind *keybind, SKKAutomaton *key2kana,
-                       SKKDictionary *dict)
+                       SKKDictionary *dict, History &hist)
     : m_keybind(keybind),
+      m_hist(hist),
+      m_histmgr(hist),
       m_dict(dict),
       m_skk_mode(SKK_MODE_HIRAGANA),
       m_input_mode(INPUT_MODE_DIRECT),
@@ -201,6 +202,7 @@ SKKCore::commit_or_preedit (const WideString &str)
             m_preeditstr += str;
         }
         m_preedit_pos += str.length();
+        m_histmgr.clear();
         break;
     case INPUT_MODE_OKURI:
         m_okuristr += str;
@@ -209,7 +211,8 @@ SKKCore::commit_or_preedit (const WideString &str)
             m_dict->lookup(m_preeditstr+m_okurihead, true, m_ltable);
             if (m_ltable.empty()) {
                 set_input_mode(INPUT_MODE_LEARNING);
-                m_learning = new SKKCore(m_keybind, m_key2kana, m_dict);
+                m_learning = new SKKCore(m_keybind, m_key2kana,
+                                         m_dict, m_hist);
             } else {
                 set_input_mode(INPUT_MODE_CONVERTING);
             }
@@ -410,6 +413,7 @@ SKKCore::clear_preedit (void)
     m_preedit_pos = 0;
     m_okuristr.clear();
     m_okurihead = 0;
+    m_histmgr.clear();
 }
 
 void
@@ -457,6 +461,9 @@ SKKCore::action_kakutei (void)
                 commit_string(katakana);
             } else {
                 commit_string(m_preeditstr);
+            }
+            if (m_input_mode == INPUT_MODE_PREEDIT) {
+                m_hist.add_entry(m_preeditstr);
             }
             clear_preedit();
         }
@@ -522,15 +529,16 @@ SKKCore::action_convert (void)
         retval = action_nextpage();
         if (!retval) {
             set_input_mode(INPUT_MODE_LEARNING);
-            m_learning = new SKKCore(m_keybind, m_key2kana, m_dict);
+            m_learning = new SKKCore(m_keybind, m_key2kana, m_dict, m_hist);
         }
         return true;
     case INPUT_MODE_PREEDIT:
         clear_pending();
+        m_hist.add_entry(m_preeditstr);
         m_dict->lookup(m_preeditstr, false, m_ltable);
         if (m_ltable.empty()) {
             set_input_mode(INPUT_MODE_LEARNING);
-            m_learning = new SKKCore(m_keybind, m_key2kana, m_dict);
+            m_learning = new SKKCore(m_keybind, m_key2kana, m_dict, m_hist);
         } else {
             set_input_mode(INPUT_MODE_CONVERTING);
         }
@@ -572,6 +580,9 @@ SKKCore::action_katakana (bool half)
             } else {
                 commit_string(m_preeditstr);
             }
+            if (!m_preeditstr.empty() && m_input_mode == INPUT_MODE_PREEDIT) {
+                m_hist.add_entry(m_preeditstr);
+            }
             clear_preedit();
             clear_pending();
             set_input_mode(INPUT_MODE_DIRECT);
@@ -607,6 +618,9 @@ SKKCore::action_toggle_case (void)
                 *i = tolower(code);
             }
         }
+        if (!m_preeditstr.empty()) {
+            m_hist.add_entry(m_preeditstr);
+        }
         commit_string(m_preeditstr);
         clear_preedit();
         clear_pending();
@@ -641,6 +655,36 @@ SKKCore::action_start_preedit (void)
     default:
         return false;
     }
+}
+
+bool
+SKKCore::action_completion (void)
+{
+    if (m_input_mode == INPUT_MODE_PREEDIT) {
+        if (m_histmgr.is_clear()) {
+            m_histmgr.setup_completion(m_preeditstr);
+        } else {
+            m_histmgr.next_cand();
+        }
+        m_histmgr.get_current_candidate(m_preeditstr);
+        m_preedit_pos = m_preeditstr.size();
+        return true;
+    } else {
+        return false;
+    }
+}
+
+bool
+SKKCore::action_completion_back (void)
+{
+    if (m_input_mode == INPUT_MODE_PREEDIT) {
+        if (m_histmgr.prev_cand()) {
+            m_histmgr.get_current_candidate(m_preeditstr);
+            m_preedit_pos = m_preeditstr.size();
+            return true;
+        }
+    } 
+    return false;
 }
 
 bool
@@ -713,6 +757,7 @@ SKKCore::action_backspace (void)
                 action_cancel();
             } else {
                 m_preeditstr.erase(m_preedit_pos-1, 1);
+                m_histmgr.clear();
                 m_preedit_pos--;
             }
             break;
@@ -753,8 +798,10 @@ SKKCore::action_delete (void)
             m_ltable.clear();
             break;
         case INPUT_MODE_PREEDIT:
-            if (m_preedit_pos < m_preeditstr.length())
+            if (m_preedit_pos < m_preeditstr.length()) {
                 m_preeditstr.erase(m_preedit_pos, 1);
+                m_histmgr.clear();
+            }
             break;
         case INPUT_MODE_DIRECT:
             if (m_commitstr.empty()) {
@@ -782,7 +829,8 @@ SKKCore::action_forward (void)
         if (m_ltable.visible_table()) {
             if (!m_ltable.cursor_down()) {
                 set_input_mode(INPUT_MODE_LEARNING);
-                m_learning = new SKKCore(m_keybind, m_key2kana, m_dict);
+                m_learning = new SKKCore(m_keybind, m_key2kana,
+                                         m_dict, m_hist);
             }
             return true;
         } else {
@@ -798,6 +846,7 @@ SKKCore::action_forward (void)
         }
     case INPUT_MODE_PREEDIT:
         clear_pending();
+        m_histmgr.clear();
         if (m_preedit_pos < m_preeditstr.length()) {
             m_preedit_pos++;
         } else if (m_commit_pos < m_commitstr.length()) {
@@ -828,6 +877,7 @@ SKKCore::action_backward (void)
         }
     case INPUT_MODE_DIRECT:
         clear_pending();
+        m_histmgr.clear();
         if (m_commit_pos > 0) {
             m_commit_pos--;
             return true;
@@ -866,6 +916,7 @@ SKKCore::action_home (void)
         }
     case INPUT_MODE_PREEDIT:
         clear_pending();
+        m_histmgr.clear();
         if (m_preedit_pos > 0) {
             m_preedit_pos = 0;
         } else if (m_commit_pos > 0) {
@@ -895,6 +946,7 @@ SKKCore::action_end (void)
         }
     case INPUT_MODE_PREEDIT:
         clear_pending();
+        m_histmgr.clear();
         if (m_preedit_pos < m_preeditstr.length()) {
             m_preedit_pos = m_preeditstr.length();
         } else if (m_commit_pos < m_commitstr.length()) {
@@ -991,6 +1043,12 @@ SKKCore::process_remaining_keybinds (const KeyEvent &key)
     if (m_keybind->match_end_keys(key))
         return action_end();
 
+    if (m_keybind->match_completion_keys(key))
+        return action_completion();
+
+    if (m_keybind->match_completion_back_keys(key))
+        return action_completion_back();
+
     return false;
 }
 
@@ -1065,91 +1123,77 @@ SKKCore::process_romakana (const KeyEvent &key)
         if (m_keybind->match_convert_keys(key))
             return action_convert();
 
-    char code = key.get_ascii_code();
-
-    if (!(key.mask & skk_key_mask) && isprint(code)) {
-        if (isalpha(code)) {
-            bool f = false;
-            char str[2];
-            WideString result;
-            str[0] = tolower(code);
-            str[1] = '\0';
-
-            if (key.is_shift_down() &&
-                ((m_input_mode == INPUT_MODE_PREEDIT &&
-                  !m_preeditstr.empty()) ||
-                 m_input_mode == INPUT_MODE_DIRECT))
-                f = true;
-
-            m_key2kana->append(String(str), result, m_pendingstr);
-
-            if (m_input_mode == INPUT_MODE_OKURI && !m_pendingstr.empty() &&
-                result.empty()) {
-                m_okurihead = m_pendingstr[0];
-            }
-
-            if (f) {
-                if (m_input_mode == INPUT_MODE_PREEDIT) {
-                    utf8_mbtowc(&m_okurihead, (unsigned char*)str, 1);
-                    m_preeditstr.erase(m_preedit_pos);
-                    if (m_pendingstr.empty()) {
-                        set_input_mode(INPUT_MODE_OKURI);
-                        commit_or_preedit(result);
-                    } else{
-                        commit_or_preedit(result);
-                        set_input_mode(INPUT_MODE_OKURI);
-                    }
-                    return true;
-                } else {
-                    if (m_pendingstr.empty()) {
-                        set_input_mode(INPUT_MODE_PREEDIT);
-                        commit_or_preedit(result);
-                    } else {
-                        commit_or_preedit(result);
-                        set_input_mode(INPUT_MODE_PREEDIT);
-                    }
-                }
-            } else if (result.length() > 0) {
-                commit_or_preedit(result);
-            }
-
-            if (!m_pendingstr.empty()) {
-                if (process_remaining_keybinds(key)) {
-                    clear_pending();
-                }
-            }
-            return true;
-        } else {
-            char str[2];
-            WideString result;
-            str[0] = code;
-            str[1] = '\0';
-
-            if (m_pendingstr == utf8_mbstowcs("z")) {
-                m_key2kana->append(String(str), result, m_pendingstr);
-                if (result.length() > 0) {
-                    commit_or_preedit(result);
-                    return true;
-                }
-            }
-
-            if (process_remaining_keybinds(key)) {
-                return true;
-            }
-
-            clear_pending();
-            m_key2kana->append(String(str), result, m_pendingstr);
-            if (result.length() > 0) {
-                commit_or_preedit(result);
-            } else {
-                commit_or_preedit(utf8_mbstowcs(str));
-                clear_pending();
-            }
-            return true;
-        }
+    if (m_pendingstr.empty() && process_remaining_keybinds(key)) {
+        return true;
     }
 
-    return process_remaining_keybinds(key);
+    unsigned char code = key.get_ascii_code();
+
+    if (!(key.mask & skk_key_mask) && isprint(code)) {
+        bool d2p = false;  /* direct to preedit flag */
+        bool p2o = false;  /* preedit to okuri flag */
+        bool is_pending_clear;
+        bool retval = false;
+        WideString result;
+
+        if (isalpha(code) && key.is_shift_down()) {
+            if (m_input_mode == INPUT_MODE_PREEDIT &&
+                !m_preeditstr.empty()) {
+                p2o = true;
+            } else if (m_input_mode == INPUT_MODE_DIRECT) {
+                d2p = true;
+            }
+        }
+
+        is_pending_clear =
+            m_key2kana->append(String(1, tolower(code)), result, m_pendingstr);
+
+        if (m_input_mode == INPUT_MODE_OKURI && !m_pendingstr.empty() &&
+            result.empty()) {
+            m_okurihead = m_pendingstr[0];
+        }
+
+        if (d2p) {
+            /* shift to preedit from direct */
+            if (m_pendingstr.empty()) {
+                set_input_mode(INPUT_MODE_PREEDIT);
+                commit_or_preedit(result);
+            } else {
+                commit_or_preedit(result);
+                set_input_mode(INPUT_MODE_PREEDIT);
+            }
+            retval = true;
+        } else if (p2o) {
+            /* shift to okuri from preedit */
+            m_okurihead = (ucs4_t) tolower(code);
+            m_preeditstr.erase(m_preedit_pos);
+            if (m_pendingstr.empty()) {
+                set_input_mode(INPUT_MODE_OKURI);
+                commit_or_preedit(result);
+            } else{
+                commit_or_preedit(result);
+                set_input_mode(INPUT_MODE_OKURI);
+            }
+            retval = true;
+        } else if (result.length() > 0) {
+            /* otherwise simply commit or add to preedit */
+            commit_or_preedit(result);
+            retval = true;
+        } else if (!m_pendingstr.empty()) {
+            retval = true ;
+        }
+
+        if ((is_pending_clear) && process_remaining_keybinds(key)) {
+            clear_pending();
+            retval = true;
+        }
+
+        return retval;
+    } else {
+        return process_remaining_keybinds(key);
+    }
+
+    return false;
 }
 
 bool
@@ -1177,13 +1221,18 @@ SKKCore::process_key_event (const KeyEvent key)
         }
         commit_converting();
         set_input_mode(INPUT_MODE_DIRECT);
+        if (key.code == SCIM_KEY_Return &&
+            (ignore_return ^ (key.mask & SCIM_KEY_ShiftMask != 0))) {
+            return true;
+        }
     }
 
     if (m_input_mode == INPUT_MODE_LEARNING) {
         bool retval = m_learning->process_key_event(key);
         char code = key.get_ascii_code();
         if (key.code == SCIM_KEY_Return || m_learning->m_end_flag) {
-            if (ignore_return && key.code == SCIM_KEY_Return)
+            if (key.code == SCIM_KEY_Return &&
+                (ignore_return ^ (key.mask & SCIM_KEY_ShiftMask != 0)))
                 retval = true;
             if (m_learning->m_commitstr.empty()) {
                 /* learning is canceled */
@@ -1244,6 +1293,17 @@ SKKCore::process_key_event (const KeyEvent key)
         return retval;
     }
 
+    if (m_input_mode == INPUT_MODE_PREEDIT && key.code == SCIM_KEY_Return &&
+        !(key.mask & skk_key_mask)) {
+        action_kakutei();
+        if (ignore_return ^ (key.mask & SCIM_KEY_ShiftMask != 0)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
     switch (m_skk_mode) {
     case SKK_MODE_ASCII:
         return process_ascii(key);
@@ -1273,29 +1333,27 @@ SKKCore::lookup_table_visible (void)
 }
 
 static void
-convert_char_to_wide (const int c, WideString & wide, bool space)
+convert_char_to_wide (const char c, WideString & wide)
 {
-    if (!isprint(c))
-        return;
-
-    char cc[2]; cc[0] = c; cc[1] = '\0';
     bool found = false;
 
     for (unsigned int i = 0; wide_table[i].code; i++) {
-        if (wide_table[i].code && *wide_table[i].code == c) {
+        if (wide_table[i].code[0] == c) {
             wide += utf8_mbstowcs (wide_table[i].wide);
             found = true;
             break;
         }
     }
 
+#if 0
     if (!found && space && c == ' ') {
         wide += utf8_mbstowcs ("\xE3\x80\x80");
         found = true;
     }
+#endif
 
     if (!found)
-        wide += utf8_mbstowcs (cc);
+        wide += utf8_mbstowcs (&c, 1);
 }
 
 static void

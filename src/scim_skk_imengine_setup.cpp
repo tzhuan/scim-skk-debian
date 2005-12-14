@@ -31,10 +31,13 @@
 #  include <config.h>
 #endif
 
+#include <vector>
+
 #include <scim.h>
 #include <gtk/scimkeyselection.h>
 #include "scim_skk_prefs.h"
 #include "scim_skk_intl.h"
+#include "scim_skk_setup_dictionaries.h"
 
 using namespace scim;
 
@@ -150,6 +153,8 @@ struct ColorConfigData
 };
 
 // Internal data declaration.
+std::vector<String> __config_sysdicts;
+
 static String __config_userdict     = SCIM_SKK_CONFIG_USERDICT_DEFAULT;
 static int    __config_listsize     = SCIM_SKK_CONFIG_CANDVEC_SIZE_DEFAULT;
 static bool   __config_annot_view   = SCIM_SKK_CONFIG_ANNOT_VIEW_DEFAULT;
@@ -162,8 +167,9 @@ static String __config_annot_pos    = SCIM_SKK_CONFIG_ANNOT_POS_DEFAULT;
 static String __config_annot_target = SCIM_SKK_CONFIG_ANNOT_TARGET_DEFAULT;
 static String __config_selection_style = SCIM_SKK_CONFIG_SELECTION_STYLE_DEFAULT;
 
-static bool __have_changed    = true;
+bool __have_changed    = true;
 
+GtkWidget           * __widget_sysdicts        = 0;
 static GtkWidget    * __widget_userdict        = 0;
 static GtkWidget    * __widget_listsize        = 0;
 static GtkWidget    * __widget_annot_view      = 0;
@@ -194,6 +200,46 @@ static KeyboardConfigData __config_keyboards_common [] =
         NULL,
         NULL,
     },
+    {
+        SCIM_SKK_CONFIG_UPCASE_KEY,
+        SCIM_SKK_CONFIG_UPCASE_KEY_DEFAULT,
+        N_("Upcase Keys:"),
+        N_("Select Upcase Keys"),
+        N_("The key events to toggle case of characters in preedit string. "),
+        NULL,
+        NULL,
+    },
+    {
+        SCIM_SKK_CONFIG_COMPLETION_KEY,
+        SCIM_SKK_CONFIG_COMPLETION_KEY_DEFAULT,
+        N_("Completion Keys:"),
+        N_("Select Completion Keys"),
+        N_("The key events to complete preedit string. "),
+        NULL,
+        NULL,
+    },
+    {
+        SCIM_SKK_CONFIG_COMPLETION_BACK_KEY,
+        SCIM_SKK_CONFIG_COMPLETION_BACK_KEY_DEFAULT,
+        N_("Completion Backward Keys:"),
+        N_("Select Completion Backward Keys"),
+        N_("The key events to turn back completion candidates of preedit string. "),
+        NULL,
+        NULL,
+    },
+    {
+        NULL,
+        "",
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+    },
+};
+
+static KeyboardConfigData __config_keyboards_conversion [] =
+{
     {
         SCIM_SKK_CONFIG_CONVERT_KEY,
         SCIM_SKK_CONFIG_CONVERT_KEY_DEFAULT,
@@ -227,15 +273,6 @@ static KeyboardConfigData __config_keyboards_common [] =
         N_("Previous Candidate Keys:"),
         N_("Select Previous Candidate Keys"),
         N_("The key events to turn back. "),
-        NULL,
-        NULL,
-    },
-    {
-        SCIM_SKK_CONFIG_UPCASE_KEY,
-        SCIM_SKK_CONFIG_UPCASE_KEY_DEFAULT,
-        N_("Upcase Keys:"),
-        N_("Select Upcase Keys"),
-        N_("The key events to toggle case of characters in preedit string. "),
         NULL,
         NULL,
     },
@@ -347,8 +384,8 @@ static KeyboardConfigData __config_keyboards_caret [] =
         NULL,
     },
     {
-        SCIM_SKK_CONFIG_BACKWARD_KEY,
-        SCIM_SKK_CONFIG_BACKWARD_KEY_DEFAULT,
+        SCIM_SKK_CONFIG_END_KEY,
+        SCIM_SKK_CONFIG_END_KEY_DEFAULT,
         N_("End Keys:"),
         N_("Select End Keys"),
         N_("The key events to move the caret to the end of preedit. "),
@@ -383,8 +420,8 @@ static ComboConfigData selection_style[] =
 
 static ComboConfigData annot_position[] =
 {
-    {N_("aux window"), "auxwindow"},
-    {N_("inline"), "inline"},
+    {N_("Aux Window"), "AuxWindow"},
+    {N_("Inline"), "Inline"},
     {NULL, NULL},
 };
 
@@ -407,6 +444,7 @@ static ColorConfigData annot_bgcolor =
 static struct KeyboardConfigPage __key_conf_pages[] =
 {
     {N_("Common keys"),     __config_keyboards_common},
+    {N_("Conversion keys"), __config_keyboards_conversion},
     {N_("Mode keys"),       __config_keyboards_mode},
     {N_("Caret keys"),      __config_keyboards_caret},
 };
@@ -429,6 +467,7 @@ static void on_default_key_selection_clicked  (GtkButton       *button,
 static void on_default_combo_changed          (GtkEditable     *editable,
                                                gpointer         user_data);
 static void setup_widget_value ();
+
 
 
 static GtkWidget *
@@ -529,7 +568,7 @@ create_options_page ()
     gtk_widget_show(widget);
     gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 4);
 
-    __widget_ignore_return = gtk_check_button_new_with_mnemonic(_("Ignore Return at the end of learning."));
+    __widget_ignore_return = gtk_check_button_new_with_mnemonic(_("Ignore Return at the commiting time."));
     gtk_widget_show(__widget_ignore_return);
     gtk_box_pack_start(GTK_BOX(vbox), __widget_ignore_return, FALSE, FALSE, 4);
 
@@ -599,28 +638,17 @@ create_options_page ()
 static GtkWidget *
 create_dictionary_page ()
 {
-    GtkWidget *vbox, *widget, *label;
+    GtkWidget *vbox, *widget, *label, *button;
 
     vbox = gtk_vbox_new (FALSE, 0);
     gtk_widget_show (vbox);
 
-    /* system dictionary */
-    widget = gtk_hbox_new(FALSE, 0);
-    label  = gtk_label_new(_(__config_sysdict.title));
-    __config_sysdict.entry = gtk_entry_new();
-    __config_sysdict.button = gtk_button_new_with_label ("...");
-    gtk_widget_show (label);
-    gtk_widget_show (__config_sysdict.entry);
-    gtk_widget_show (__config_sysdict.button);
-    gtk_box_pack_start (GTK_BOX (widget), label, FALSE, FALSE, 4);
-    gtk_box_pack_start (GTK_BOX (widget), __config_sysdict.entry,
-                        TRUE, TRUE, 4);
-    gtk_box_pack_start (GTK_BOX (widget), __config_sysdict.button,
-                        FALSE, FALSE, 4);
-    gtk_widget_show (widget);
-    gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 4);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), __config_sysdict.entry);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), __config_sysdict.button);
+    /* system dictionaries */
+    __widget_sysdicts = dict_selection_widget_setup();
+    gtk_box_pack_start (GTK_BOX (vbox), __widget_sysdicts, FALSE, FALSE, 4);
+    widget = gtk_hseparator_new();
+    gtk_widget_show(widget);
+    gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 0);
 
     /* user dictionary */
     widget            = gtk_hbox_new(FALSE, 0);
@@ -633,13 +661,6 @@ create_dictionary_page ()
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), __widget_userdict);
     gtk_widget_show(widget);
     gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 4);
-
-    g_signal_connect ((gpointer) __config_sysdict.button, "clicked",
-                      G_CALLBACK (on_default_file_selection_clicked),
-                      &__config_sysdict);
-    g_signal_connect ((gpointer) __config_sysdict.entry, "changed",
-                      G_CALLBACK (on_default_editable_changed),
-                      &(__config_sysdict.data));
 
     g_signal_connect ((gpointer) __widget_userdict, "changed",
                       G_CALLBACK (on_default_editable_changed),
@@ -794,6 +815,10 @@ setup_widget_value ()
                            annot_target, __config_annot_target);
     }
 
+    if (__widget_sysdicts && __config_sysdicts.size() > 0) {
+        dict_list_setup(__config_sysdicts);
+    }
+    
     if (__widget_annot_view) {
         gtk_toggle_button_set_active (
             GTK_TOGGLE_BUTTON (__widget_annot_view),
@@ -850,9 +875,12 @@ static void
 load_config (const ConfigPointer &config)
 {
     if (!config.null ()) {
-        __config_sysdict.data =
+        std::vector<String> sysdicts_default;
+        scim_split_string_list (sysdicts_default,
+                                String (SCIM_SKK_CONFIG_SYSDICT_DEFAULT));
+        __config_sysdicts =
             config->read (String (SCIM_SKK_CONFIG_SYSDICT),
-                          __config_sysdict.data);
+                          sysdicts_default);
         __config_userdict =
             config->read (String (SCIM_SKK_CONFIG_USERDICT),
                           __config_userdict);
@@ -902,7 +930,7 @@ save_config (const ConfigPointer &config)
 {
     if (!config.null ()) {
         config->write (String (SCIM_SKK_CONFIG_SYSDICT),
-                       __config_sysdict.data);
+                       __config_sysdicts);
         config->write (String (SCIM_SKK_CONFIG_USERDICT),
                        __config_userdict);
         config->write (String (SCIM_SKK_CONFIG_CANDVEC_SIZE),

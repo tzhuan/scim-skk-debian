@@ -7,7 +7,7 @@ Standards-Version: 3.6.2
 
 Package: scim-skk
 Architecture: any
-Depends: ${shlibs:Depends}, skkdic, scim (<< 1.5), im-switch
+Depends: ${shlibs:Depends}, skkdic | skkdic-extra | skkserv | dbskkd-cdb, scim (<< 1.5), im-switch
 Description: SCIM IMEngine module like SKK input method
  Smart Common Input Method platform (SCIM) is an input method server
  and a development platform to make Input Method developers' lives
