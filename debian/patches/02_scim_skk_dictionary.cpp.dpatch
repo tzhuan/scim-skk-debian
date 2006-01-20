@@ -1,0 +1,23 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 02_scim_skk_dictionary.cpp.dpatch by Ikuya Awashiro <ikuya@oooug.jp>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: No description.
+
+@DPATCH@
+diff -urNad scim-skk-0.5.2~/src/scim_skk_dictionary.cpp scim-skk-0.5.2/src/scim_skk_dictionary.cpp
+--- scim-skk-0.5.2~/src/scim_skk_dictionary.cpp	2005-12-18 13:02:39.000000000 +0000
++++ scim-skk-0.5.2/src/scim_skk_dictionary.cpp	2006-01-20 03:25:13.000000000 +0000
+@@ -546,6 +546,7 @@
+     for (list<CandPair>::iterator it = cl.begin(); it != cl.end(); it++) {
+         if (it->first == data.first) {
+             cl.erase(it);
++            break;
+         }
+     }
+     cl.push_front(data);
+@@ -1186,4 +1187,3 @@
+     }
+     return ret;
+ }
+-
