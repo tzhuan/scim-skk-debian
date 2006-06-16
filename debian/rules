@@ -75,8 +75,6 @@ install: build
 	   $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/IMEngine/libskk.a
 	mv $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/skk-imengine-setup.a \
 	   $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/libskk-imengine-setup.a
-	install -d $(CURDIR)/debian/scim-skk/etc/X11/xinit/xinput.d/
-	install -m 644 $(CURDIR)/debian/im-switch/scim-skk $(CURDIR)/debian/scim-skk/etc/X11/xinit/xinput.d/
 
 # Build architecture-independent files here.
 binary-indep: build install
