@@ -1,3 +1,12 @@
+scim-skk (0.5.2-4) unstable; urgency=low
+
+  * Acknowledge the NMU fix (Closes: #374156)
+  * debian/patches/02_scim_skk_dictionary.cpp.dpatch:
+    updated anther fix by Ryo Dairiki.
+  * Standards-Version bumped to 3.7.2 (no changes requied)
+
+ -- Ikuya Awashiro <ikuya@oooug.jp>  Sun, 18 Jun 2006 22:26:20 +0900
+
 scim-skk (0.5.2-3.0.1) unstable; urgency=low
 
   * NMU

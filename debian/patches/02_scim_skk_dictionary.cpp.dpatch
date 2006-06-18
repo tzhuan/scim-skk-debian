@@ -6,18 +6,19 @@
 
 @DPATCH@
 diff -urNad scim-skk-0.5.2~/src/scim_skk_dictionary.cpp scim-skk-0.5.2/src/scim_skk_dictionary.cpp
---- scim-skk-0.5.2~/src/scim_skk_dictionary.cpp	2005-12-18 13:02:39.000000000 +0000
-+++ scim-skk-0.5.2/src/scim_skk_dictionary.cpp	2006-01-20 03:25:13.000000000 +0000
-@@ -546,6 +546,7 @@
-     for (list<CandPair>::iterator it = cl.begin(); it != cl.end(); it++) {
+--- scim-skk-0.5.2~/src/scim_skk_dictionary.cpp	2005-12-18 22:02:39.000000000 +0900
++++ scim-skk-0.5.2/src/scim_skk_dictionary.cpp	2006-06-18 18:12:15.000000000 +0900
+@@ -543,9 +543,11 @@
+ UserDict::write (const WideString &key, const CandPair &data)
+ {
+     list<CandPair> &cl = m_dictdata[key];
+-    for (list<CandPair>::iterator it = cl.begin(); it != cl.end(); it++) {
++    for (list<CandPair>::iterator it = cl.begin(); it != cl.end();) {
          if (it->first == data.first) {
-             cl.erase(it);
-+            break;
+-            cl.erase(it);
++            it = cl.erase(it);
++        } else {
++            ++it;
          }
      }
      cl.push_front(data);
-@@ -1186,4 +1187,3 @@
-     }
-     return ret;
- }
--
