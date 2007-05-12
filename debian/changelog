@@ -1,24 +1,23 @@
+scim-skk (0.5.2-5) unstable; urgency=low
+
+  * removed debian/patches/10_scim-plugin-module-install-dir.
+    closes: #422956
+
+ -- Ikuya Awashiro <ikuya@oooug.jp>  Sat, 12 May 2007 23:05:28 +0900
+
 scim-skk (0.5.2-4) unstable; urgency=low
 
-  * Acknowledge the NMU fix (Closes: #374156)
   * debian/patches/02_scim_skk_dictionary.cpp.dpatch:
-    updated anther fix by Ryo Dairiki.
+    updated another fix by Ryo Dairiki.
+  * remove im-switch support (Closes: #374156)
   * Standards-Version bumped to 3.7.2 (no changes requied)
 
- -- Ikuya Awashiro <ikuya@oooug.jp>  Sun, 18 Jun 2006 22:26:20 +0900
-
-scim-skk (0.5.2-3.0.1) unstable; urgency=low
-
-  * NMU
-  * im-switch configuration files are moved to scim (and scim-bridge)
-    packages.
-
- -- Osamu Aoki <osamu@debian.org>  Sat, 17 Jun 2006 06:32:37 +0900
+ -- Ikuya Awashiro <ikuya@oooug.jp>  Sun, 18 Jun 2006 18:19:00 +0900
 
 scim-skk (0.5.2-3) unstable; urgency=low
 
   * debian/patches/02_scim_skk_dictionary.cpp.dpatch:
-    added. see ditail: 
+    added. see detail: 
     http://lists.sourceforge.jp/mailman/archives/scim-imengine-dev/2006-January/000876.html
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Fri, 20 Jan 2006 03:28:38 +0000
