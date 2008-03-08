@@ -1,9 +1,11 @@
-scim-skk (0.5.2-5.1) unstable; urgency=low
+scim-skk (0.5.2-6) unstable; urgency=low
 
-  * Non-maintainer upload.
-  * 20_gcc-4.3-fixes.dpatch: fixes FTBFS with gcc-4.3 (Closes: #455270)
+  * debian/patches/03_gcc-4.3fix.dpatch: added.
+    Thanks to Cyril Brulebois <cyril.brulebois@enst-bretagne.fr>
+    Closes: #455270
+  * Standards-Version bumped to 3.7.3 (no changes requied)
 
- -- Peter Eisentraut <petere@debian.org>  Sat, 05 Apr 2008 01:30:52 +0200
+ -- Ikuya Awashiro <ikuya@oooug.jp>  Sat, 08 Mar 2008 22:15:18 +0900
 
 scim-skk (0.5.2-5) unstable; urgency=low
 

@@ -2,6 +2,7 @@ Source: scim-skk
 Section: utils
 Priority: optional
 Maintainer: Ikuya Awashiro <ikuya@oooug.jp>
+Uploaders: Yukiharu YABUKI <yyabuki@debian.org>
 Build-Depends: debhelper (>= 4.0.0), dpatch (>= 1.11),  libscim-dev (>= 1.4.6), autotools-dev, pkg-config
 Standards-Version: 3.7.2
 
