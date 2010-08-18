@@ -3,12 +3,13 @@ Section: utils
 Priority: optional
 Maintainer: Ikuya Awashiro <ikuya@oooug.jp>
 Uploaders: Yukiharu YABUKI <yyabuki@debian.org>
-Build-Depends: debhelper (>= 4.0.0), dpatch (>= 1.11),  libscim-dev (>= 1.4.6), autotools-dev, pkg-config
-Standards-Version: 3.7.2
+Build-Depends: debhelper (>= 7.0.0), dpatch (>= 1.11),  libscim-dev (>= 1.4.6), autotools-dev, pkg-config, libltdl-dev
+Standards-Version: 3.9.1.0
+Homepage: http://scim-imengine.sourceforge.jp/
 
 Package: scim-skk
 Architecture: any
-Depends: ${shlibs:Depends}, skkdic | skkdic-extra | skkserv | dbskkd-cdb, scim (<< 1.5)
+Depends: ${shlibs:Depends}, ${misc:Depends}, skkdic | skkdic-extra | skkserv | dbskkd-cdb, scim (<< 1.5)
 Description: SCIM IMEngine module like SKK input method
  Smart Common Input Method platform (SCIM) is an input method server
  and a development platform to make Input Method developers' lives
