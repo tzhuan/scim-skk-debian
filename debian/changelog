@@ -1,3 +1,13 @@
+scim-skk (0.5.2-7.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Fix FTBFS with latest GTK. (Closes: #676014, #680795)
+    Add patch of 99_fix_ftbfs_gtk.dpatch.
+    Thanks to Tz-Huan Huang <tzhuan@gmail.com>.
+  * Remove .la file from package. (Closes: #633253)
+
+ -- Nobuhiro Iwamatsu <iwamatsu@debian.org>  Mon, 09 Jul 2012 08:01:01 +0900
+
 scim-skk (0.5.2-7) unstable; urgency=low
 
   * debian/control: add "Uploaders: Yukiharu YABUKI"

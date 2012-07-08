@@ -78,6 +78,9 @@ install: build
 	mv $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/skk-imengine-setup.a \
 	   $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/libskk-imengine-setup.a
 
+	rm $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/IMEngine/*.la
+	rm $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/*.la
+
 # Build architecture-independent files here.
 binary-indep: build install
 # We have nothing to do by default.
