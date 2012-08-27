@@ -15,7 +15,9 @@ include /usr/share/dpatch/dpatch.make
 # from having to guess our platform (since we know it already)
 DEB_HOST_GNU_TYPE   ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
 DEB_BUILD_GNU_TYPE  ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
+DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
 
+SCIM_MOD_PATH ?= $(shell pkg-config --variable=moduledir scim)
 
 CFLAGS = -Wall -g
 
@@ -38,7 +40,7 @@ ifneq "$(wildcard /usr/share/misc/config.guess)" ""
 endif
 
 	# Add here commands to configure the package.
-	CFLAGS="$(CFLAGS)" ./configure --host=$(DEB_HOST_GNU_TYPE) --build=$(DEB_BUILD_GNU_TYPE) --prefix=/usr --mandir=\$${prefix}/share/man --infodir=\$${prefix}/share/info --disable-rpath
+	CFLAGS="$(CFLAGS)" ./configure --host=$(DEB_HOST_GNU_TYPE) --build=$(DEB_BUILD_GNU_TYPE) --prefix=/usr --mandir=\$${prefix}/share/man --infodir=\$${prefix}/share/info --disable-rpath --libdir=/usr/lib/$(DEB_HOST_MULTIARCH)
 
 
 build: build-stamp
@@ -73,13 +75,13 @@ install: build
 
 	# Add here commands to install the package into debian/scim-skk.
 	$(MAKE) install DESTDIR=$(CURDIR)/debian/scim-skk
-	mv $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/IMEngine/skk.a \
-	   $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/IMEngine/libskk.a
-	mv $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/skk-imengine-setup.a \
-	   $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/libskk-imengine-setup.a
+	mv $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/IMEngine/skk.a \
+	   $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/IMEngine/libskk.a
+	mv $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/SetupUI/skk-imengine-setup.a \
+	   $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/SetupUI/libskk-imengine-setup.a
 
-	rm $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/IMEngine/*.la
-	rm $(CURDIR)/debian/scim-skk/usr/lib/scim-1.0/`pkg-config --variable=scim_binary_version scim`/SetupUI/*.la
+	rm $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/IMEngine/*.la
+	rm $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/SetupUI/*.la
 
 # Build architecture-independent files here.
 binary-indep: build install
