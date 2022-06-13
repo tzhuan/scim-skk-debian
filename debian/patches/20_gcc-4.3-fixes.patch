@@ -1,9 +1,7 @@
-#! /bin/sh /usr/share/dpatch/dpatch-run
-## 20_gcc-4.3-fixes.dpatch by Cyril Brulebois <cyril.brulebois@enst-bretagne.fr>
-##
-## DP: fix for building with gcc-4.3 (bug #455270)
+From: Cyril Brulebois <cyril.brulebois@enst-bretagne.fr>
+Subject: gcc-4.3 fixes
 
-@DPATCH@
+---
 diff -urNad scim-skk-0.5.2~/src/scim_skk_imengine_setup.cpp scim-skk-0.5.2/src/scim_skk_imengine_setup.cpp
 --- scim-skk-0.5.2~/src/scim_skk_imengine_setup.cpp	2008-04-05 01:26:25.000000000 +0200
 +++ scim-skk-0.5.2/src/scim_skk_imengine_setup.cpp	2008-04-05 01:27:27.000000000 +0200

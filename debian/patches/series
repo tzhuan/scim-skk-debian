@@ -1,0 +1,5 @@
+01_error_check_to_cdb_get.patch
+02_scim_skk_dictionary.cpp.patch
+20_gcc-4.3-fixes.patch
+99_fix_ftbfs_gtk.patch
+0005-AC_SUBST-LIBTOOL_EXPORT_OPTIONS.patch

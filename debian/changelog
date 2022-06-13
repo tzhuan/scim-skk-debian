@@ -1,3 +1,15 @@
+scim-skk (0.5.2-7.3) unstable; urgency=high
+
+  * Non-maintainer upload.
+  * Migrate from dpatch to dh. (Closes: #1005985, #998953)
+  * Refresh packaging:
+    + Bump debhelper compat to v13.
+    + Bump Standards-Version to 4.6.1.
+    + Migrate to "3.0 (quilt)" source format.
+  * debian/patches: Add patch to fix LIBTOOL_EXPORT_OPTIONS.
+
+ -- Boyuan Yang <byang@debian.org>  Sun, 12 Jun 2022 20:23:35 -0400
+
 scim-skk (0.5.2-7.2) unstable; urgency=low
 
   * Non-maintainer upload.

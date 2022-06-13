@@ -1,10 +1,7 @@
-#! /bin/sh /usr/share/dpatch/dpatch-run
-## 02_scim_skk_dictionary.cpp.dpatch by Ikuya Awashiro <ikuya@oooug.jp>
-##
-## All lines beginning with `## DP:' are a description of the patch.
-## DP: No description.
+From: Ikuya Awashiro <ikuya@oooug.jp>
+Subject: scim_skk_dictionary.cpp
 
-@DPATCH@
+---
 diff -urNad scim-skk-0.5.2~/src/scim_skk_dictionary.cpp scim-skk-0.5.2/src/scim_skk_dictionary.cpp
 --- scim-skk-0.5.2~/src/scim_skk_dictionary.cpp	2005-12-18 22:02:39.000000000 +0900
 +++ scim-skk-0.5.2/src/scim_skk_dictionary.cpp	2006-06-18 18:12:15.000000000 +0900

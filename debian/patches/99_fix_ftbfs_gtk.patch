@@ -1,9 +1,11 @@
-#! /bin/sh /usr/share/dpatch/dpatch-run
-# Tz-Huan Huang <tzhuan@gmail.com>
-# DP: FTBFS: scim_skk_setup_dictionaries.cpp:21:21: fatal error: gtk/gtk.h: No such file or directory
-#     BTS: 676014
+From: Tz-Huan Huang <tzhuan@gmail.com>
+Subject: bug676014
 
-@DPATCH@
+FTBFS: scim_skk_setup_dictionaries.cpp:21:21: fatal error: gtk/gtk.h: No such file or directory
+
+Bug-Debian: https://bugs.debian.org/676014
+
+---
 diff --git a/src/scim_skk_imengine_setup.cpp b/src/scim_skk_imengine_setup.cpp
 index f881e33..47b5c16 100644
 --- a/src/scim_skk_imengine_setup.cpp
