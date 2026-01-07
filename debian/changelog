@@ -16,6 +16,7 @@ scim-skk (0.5.3-0.1) UNRELEASED; urgency=medium
   * Trim trailing whitespace.
   * Remove unused patches and applied upstream patches
   * d/copyright: DEP5 + review
+  * Lintian-overrides for national-encoding
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
