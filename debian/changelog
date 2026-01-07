@@ -11,6 +11,7 @@ scim-skk (0.5.3-1) UNRELEASED; urgency=medium
   * Replace transitional package pkg-config by pkgconf in Build-Depends
     (routine-update)
   * Remove trailing whitespace in debian/changelog (routine-update)
+  * Remove trailing whitespace in debian/control (routine-update)
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
