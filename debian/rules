@@ -15,7 +15,7 @@ execute_after_dh_auto_build:
 	#docbook-to-man debian/scim-skk.sgml > scim-skk.1
 
 execute_before_dh_clean:
-	rm -f build-stamp 
+	rm -f build-stamp
 	rm -f po/ja.gmo
 
 execute_after_dh_auto_install:
