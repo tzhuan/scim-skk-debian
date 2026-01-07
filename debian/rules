@@ -19,6 +19,7 @@ execute_after_dh_auto_build:
 execute_before_dh_clean:
 	rm -f build-stamp
 	rm -f po/ja.gmo
+	rm -rf libltdl
 
 execute_after_dh_auto_install:
 	mv $(CURDIR)/debian/scim-skk/$(SCIM_MOD_PATH)/IMEngine/skk.a \

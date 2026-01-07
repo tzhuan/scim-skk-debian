@@ -18,6 +18,8 @@ scim-skk (0.5.3-0.1) UNRELEASED; urgency=medium
   * d/copyright: DEP5 + review
   * Lintian-overrides for national-encoding
   * d/rules: hardening
+  * Fix clean target
+    Closes: #1048554
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
