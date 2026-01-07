@@ -1,11 +1,12 @@
-scim-skk (0.5.2-7.4) UNRELEASED; urgency=medium
+scim-skk (0.5.3-1) UNRELEASED; urgency=medium
 
   * Non-maintainer upload.
   * Fix Homepage
   * Add watch file
   * Maintain package in Debian team on Salsa
+  * New upstream version
 
- -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 07:53:22 +0100
+ -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
 scim-skk (0.5.2-7.3) unstable; urgency=high
 
