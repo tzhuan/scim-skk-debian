@@ -37,6 +37,8 @@
 #define SCIM_SKK_CONFIG_HOME_KEY             "/IMEngine/SKK/Home"
 #define SCIM_SKK_CONFIG_END_KEY              "/IMEngine/SKK/End"
 #define SCIM_SKK_CONFIG_UPCASE_KEY           "/IMEngine/SKK/UPCASE"
+#define SCIM_SKK_CONFIG_COMPLETION_KEY       "/IMEngine/SKK/Completion"
+#define SCIM_SKK_CONFIG_COMPLETION_BACK_KEY  "/IMEngine/SKK/CompletionBack"
 #define SCIM_SKK_CONFIG_SELECTION_STYLE      "/IMEngine/SKK/SelectionStyle"
 
 #define SCIM_SKK_CONFIG_SYSDICT          "/IMEngine/SKK/SysDict"
@@ -66,18 +68,20 @@
 #define SCIM_SKK_CONFIG_PREVCAND_KEY_DEFAULT         "x"
 #define SCIM_SKK_CONFIG_BACKSPACE_KEY_DEFAULT        "BackSpace,Control+h"
 #define SCIM_SKK_CONFIG_DELETE_KEY_DEFAULT           "Delete,Control+d"
-#define SCIM_SKK_CONFIG_FORWARD_KEY_DEFAULT          "Right,Control+f"
-#define SCIM_SKK_CONFIG_BACKWARD_KEY_DEFAULT         "Left,Control+b"
+#define SCIM_SKK_CONFIG_FORWARD_KEY_DEFAULT          "Right,Control+f,Down"
+#define SCIM_SKK_CONFIG_BACKWARD_KEY_DEFAULT         "Left,Control+b,Up"
 #define SCIM_SKK_CONFIG_HOME_KEY_DEFAULT             "Home,Control+a"
 #define SCIM_SKK_CONFIG_END_KEY_DEFAULT              "End,Control+e"
 #define SCIM_SKK_CONFIG_UPCASE_KEY_DEFAULT           "Control+u"
+#define SCIM_SKK_CONFIG_COMPLETION_KEY_DEFAULT       "Tab"
+#define SCIM_SKK_CONFIG_COMPLETION_BACK_KEY_DEFAULT  "period"
 #define SCIM_SKK_CONFIG_SELECTION_STYLE_DEFAULT      "Qwerty"
 
-#define SCIM_SKK_CONFIG_SYSDICT_DEFAULT          "/usr/share/skk/SKK-JISYO.L"
+#define SCIM_SKK_CONFIG_SYSDICT_DEFAULT          "DictFile:/usr/share/skk/SKK-JISYO.L"
 #define SCIM_SKK_CONFIG_USERDICT_DEFAULT         ".skk-scim-jisyo"
 #define SCIM_SKK_CONFIG_CANDVEC_SIZE_DEFAULT      4
 #define SCIM_SKK_CONFIG_ANNOT_VIEW_DEFAULT    true
-#define SCIM_SKK_CONFIG_ANNOT_POS_DEFAULT     "auxwindow"
+#define SCIM_SKK_CONFIG_ANNOT_POS_DEFAULT     "AuxWindow"
 #define SCIM_SKK_CONFIG_ANNOT_TARGET_DEFAULT  "all"
 
 #define SCIM_SKK_CONFIG_ANNOT_HIGHLIGHT_DEFAULT true

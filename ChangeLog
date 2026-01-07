@@ -1,3 +1,83 @@
+2005-12-13  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_core.cpp (process_romakana): modify the behaviors
+	of process_romakana (to support spacebar problem).
+
+	* src/scim_skk_dictionary.cpp (load_dict): support jinmei
+	dictionary.
+
+	* src/scim_skk_setup_dictionaries.cpp (dict_selection_widget_setup):
+	selection of system dictionary is now in setup window (not dialog).
+
+	* src/scim_skk_automaton.cpp (append): a minor bug fixes on
+	process romakana and scim_skk_automaton.
+
+2005-11-29  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_core.cpp (action_completion_back): new method
+	action_completion_back is introduced. This method turns candidate
+	of completion to the previous one.
+
+	* src/scim_skk_keybind.cpp (match_selection_keys): Bug fixes of
+	error out inputs. Thanks to Utsumi.
+
+	* src/scim_skk_prefs.h (SCIM_SKK_CONFIG_COMPLETION_BACK): new
+	settings for `completion_back'.
+
+	* src/scim_skk_prefs.h (SCIM_SKK_CONFIG_FORWARD_KEY_DEFAULT):
+	default settings for forward/backward key has now `Down' and `Up'
+	key.
+
+2005-11-15  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_imengine_setup.cpp: Fix a typo. Thanks to Utsumi-san.
+
+2005-11-14  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_history.cpp: TAB completion is now available.
+
+2005-11-11  Jun Mukai  <mukai@jmuk.org>
+
+	* src/cdb.cpp: CDB files are now available.
+
+2005-11-10  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_dictionary.cpp (parse_eval_string): A small bug
+	fixes for declaration of variables in a switch statement. Thanks
+	to Utsumi-san.
+
+	* src/scim_skk_core.cpp (process_key_event): ignore Return key
+	when INPUT_MODE_PREEDIT. ignore_return.
+
+	* src/scim_skk_help_message.txt.in, src/help_message_conv.awk: new
+	file for help messages. help_message.txt is included from
+	scim_skk_imengine.cpp.
+
+2005-11-10  Takuro Ashie <ashie@homa.ne.jp>
+
+	* src/scim_skk_imengine.cpp, src/scim_skk_imengine_setup.cpp:
+	Set default system dictionary list if its config is empty.
+	The bug that first entry of dictionary list is set twice to entry on
+	preference window has been fixed.
+
+2005-11-10  Jun Mukai <mukai@jmuk.org>
+
+	* src/scim_skk_setup_dictionaries.cpp: new file for setup module
+	of dictionaries.
+
+	* new_feature: multi dictionaries are now available.
+
+2005-11-07  Jun Mukai <mukai@jmuk.org>
+
+	* src/scim_skk_core.cpp: Add new keybind `Shift-Return'. This
+	toggles the `ignore_return' at this conversion/learning only.
+
+	* src/scim_skk_core.cpp: fix the behaviors of `ignore_return'
+	settings to fit to `skk-egg-like-newline'. Thanks to Yamato-san.
+
+	* src/scim_skk_imengine_setup.cpp: modify `inline' to `Inline' and
+	`auxwindow' to `AuxWindow' for skim-scim-skk.
+
 2005-10-21  Takuro Ashie <ashie@homa.ne.jp>
 
 	* po/ja.po: Add missing colon.
