@@ -7,7 +7,7 @@ Section: utils
 Build-Depends:
  debhelper-compat (= 13),
  libscim-dev,
- pkg-config,
+ pkgconf,
  libltdl-dev,
 Vcs-Browser: https://salsa.debian.org/debian/scim-skk
 Vcs-Git: https://salsa.debian.org/debian/scim-skk.git
