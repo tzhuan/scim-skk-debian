@@ -236,7 +236,7 @@ sharedstatedir = @sharedstatedir@
 sysconfdir = @sysconfdir@
 target_alias = @target_alias@
 SUBDIRS = intl m4 po  src data
-EXTRA_DIST = config.rpath
+EXTRA_DIST = README.ja config.rpath
 ACLOCAL_AMFLAGS = -I m4
 all: config.h
 	$(MAKE) $(AM_MAKEFLAGS) all-recursive

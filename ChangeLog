@@ -1,3 +1,21 @@
+2005-12-21  Jun Mukai  <mukai@jmuk.org>
+
+	* README.ja: update. Thanks to Utumi-san.
+
+2005-12-18  Jun Mukai  <mukai@jmuk.org>
+
+	* src/scim_skk_imengine_setup.cpp (create_options_page): re-desgin
+	of scim-setup. Thanks to Bando-san.
+
+	* src/scim_skk_setup_dictionaries.cpp: re-design of setup
+	dictionary. Thanks to Bando-san.
+
+	* src/scim_skk_dictionary.cpp (SKKServ): fix invalid addresses for
+	SKKServ.
+
+	* src/scim_skk_core.cpp: a minor bug fix when commit the
+	converting candidate.
+
 2005-12-13  Jun Mukai  <mukai@jmuk.org>
 
 	* src/scim_skk_core.cpp (process_romakana): modify the behaviors
