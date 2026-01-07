@@ -13,6 +13,7 @@ scim-skk (0.5.3-1) UNRELEASED; urgency=medium
   * Remove trailing whitespace in debian/changelog (routine-update)
   * Remove trailing whitespace in debian/control (routine-update)
   * Remove trailing whitespace in debian/rules (routine-update)
+  Trim trailing whitespace.
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
@@ -249,4 +250,3 @@ scim-skk (0.1.0-1) unstable; urgency=low
   * Initial Release.
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Thu, 30 Dec 2004 23:21:57 +0900
-
