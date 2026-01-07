@@ -10,6 +10,7 @@ scim-skk (0.5.3-1) UNRELEASED; urgency=medium
     update)
   * Replace transitional package pkg-config by pkgconf in Build-Depends
     (routine-update)
+  * Remove trailing whitespace in debian/changelog (routine-update)
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
@@ -54,16 +55,16 @@ scim-skk (0.5.2-6) unstable; urgency=medium
   * debian/control: add pkg-config, libltdl-dev to Build-Depends.
     (Closes: #590385)
   * Urgency medium due to RC bug fix.
-  * debian/control: add Homepage field. 
+  * debian/control: add Homepage field.
   * debian/control: add ${misc:Depends} to Depends.
   * debian/control: Standards-Version: 3.9.1.0.
-  * debian/compat: set 7. 
+  * debian/compat: set 7.
   * debian/control: change debhelper to 7.
-  * debian/README.source: added. 
+  * debian/README.source: added.
   * debian/rules: copy config.sub and config.guess before configure.
   * po/stamp-po.debdiff: removed.
-  * debian/rules: do not use dh_clean -k. 
-  * debian:rules: use "[ ! -f Makefile ] || $(MAKE) distclean".  
+  * debian/rules: do not use dh_clean -k.
+  * debian:rules: use "[ ! -f Makefile ] || $(MAKE) distclean".
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Wed, 18 Aug 2010 22:52:21 +0900
 
@@ -93,7 +94,7 @@ scim-skk (0.5.2-4) unstable; urgency=low
 scim-skk (0.5.2-3) unstable; urgency=low
 
   * debian/patches/02_scim_skk_dictionary.cpp.dpatch:
-    added. see detail: 
+    added. see detail:
     http://lists.sourceforge.jp/mailman/archives/scim-imengine-dev/2006-January/000876.html
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Fri, 20 Jan 2006 03:28:38 +0000
@@ -108,7 +109,7 @@ scim-skk (0.5.2-2) unstable; urgency=low
 scim-skk (0.5.2-1) unstable; urgency=low
 
   * New upstream release
-  * debian/docs: add README.ja 
+  * debian/docs: add README.ja
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Thu, 22 Dec 2005 01:45:28 +0900
 
@@ -134,7 +135,7 @@ scim-skk (0.4.0-1) unstable; urgency=low
 
 scim-skk (0.3.0-8) unstable; urgency=low
 
-  * debian/im-switch/scim-skk: Quoted DEPENDS line. 
+  * debian/im-switch/scim-skk: Quoted DEPENDS line.
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Thu, 25 Aug 2005 13:59:23 +0000
 
@@ -149,7 +150,7 @@ scim-skk (0.3.0-7) unstable; urgency=low
 scim-skk (0.3.0-6) unstable; urgency=low
 
   * Bump Standards-Version to 3.6.2 (no changes required).
-  * Add im-swich support. 
+  * Add im-swich support.
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Tue, 16 Aug 2005 13:37:24 +0900
 
@@ -163,13 +164,13 @@ scim-skk (0.3.0-5) unstable; urgency=low
 
 scim-skk (0.3.0-4) unstable; urgency=low
 
-  * depends on libscim6c2. 
+  * depends on libscim6c2.
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Mon, 18 Jul 2005 13:10:59 +0000
 
 scim-skk (0.3.0-3) unstable; urgency=low
 
-  * rebuild on gcc 4.0 
+  * rebuild on gcc 4.0
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Thu,  7 Jul 2005 12:31:23 +0900
 
@@ -225,7 +226,7 @@ scim-skk (0.2.0-2) unstable; urgency=low
 scim-skk (0.2.0-1) unstable; urgency=low
 
   * New upstream release
-  * debian/control: add libgtk2.0-dev to Build-Depends.  
+  * debian/control: add libgtk2.0-dev to Build-Depends.
 
  -- Ikuya Awashiro <ikuya@oooug.jp>  Tue, 19 Apr 2005 22:33:59 +0900
 
