@@ -7,6 +7,8 @@ include /usr/share/dpkg/default.mk
 
 SCIM_MOD_PATH ?= $(shell pkg-config --variable=moduledir scim)
 
+export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+
 %:
 	dh $@
 
