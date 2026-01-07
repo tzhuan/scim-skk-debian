@@ -1,3 +1,4 @@
 20_gcc-4.3-fixes.patch
 99_fix_ftbfs_gtk.patch
 0005-AC_SUBST-LIBTOOL_EXPORT_OPTIONS.patch
+0006-mkdir_p.patch
