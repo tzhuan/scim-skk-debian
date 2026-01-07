@@ -5,7 +5,7 @@ Maintainer: Ikuya Awashiro <ikuya@oooug.jp>
 Uploaders: Yukiharu YABUKI <yyabuki@debian.org>
 Build-Depends: debhelper-compat (= 13), libscim-dev (>= 1.4.6), pkg-config, libltdl-dev
 Standards-Version: 4.6.1
-Homepage: http://scim-imengine.sourceforge.jp/
+Homepage: https://github.com/tzhuan/scim-skk/tree/
 
 Package: scim-skk
 Architecture: any
