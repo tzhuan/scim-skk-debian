@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Ikuya Awashiro <ikuya@oooug.jp>
 Uploaders: Yukiharu YABUKI <yyabuki@debian.org>
 Build-Depends: debhelper-compat (= 13), libscim-dev (>= 1.4.6), pkg-config, libltdl-dev
-Standards-Version: 4.6.1
+Standards-Version: 4.7.3
 Vcs-Browser: https://salsa.debian.org/debian/scim-skk
 Vcs-Git: https://salsa.debian.org/debian/scim-skk.git
 Homepage: https://github.com/tzhuan/scim-skk/tree/
