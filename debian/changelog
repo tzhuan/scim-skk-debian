@@ -15,6 +15,7 @@ scim-skk (0.5.3-1) UNRELEASED; urgency=medium
   * Remove trailing whitespace in debian/rules (routine-update)
   * Trim trailing whitespace.
   * Remove unused patches and applied upstream patches
+  * d/copyright: DEP5 + review
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
