@@ -32,8 +32,11 @@
 #include "scim_skk_core.h"
 #include "scim_skk_dictionary.h"
 #include "scim_skk_lookup_table.h"
+#include "scim_skk_config.h"
 
 using namespace scim;
+
+namespace scim_skk {
 
 class SKKFactory : public IMEngineFactoryBase
 {
@@ -44,10 +47,6 @@ class SKKFactory : public IMEngineFactoryBase
     /* dictionary */
     String         m_sysdictpath;
     String         m_userdictname;
-    bool           m_annot_view;
-    bool           m_annot_pos;
-    int            m_candvec_size;
-    
 
     /* config */
     ConfigPointer m_config;
@@ -78,15 +77,11 @@ private:
 
 class SKKInstance : public IMEngineInstanceBase
 {
-    //SKKFactory    *m_factory;
     SKKAutomaton   m_key2kana;
     PropertyList   m_properties;
 
     /* for displaying SKKMode */
     SKKMode        m_skk_mode;
-
-    //    /* for candidates window */
-    //    SKKLookupTable    *m_ltable;
 
     /* core of SKK */
     SKKCore        m_skkcore;
@@ -118,4 +113,5 @@ public:
     virtual void trigger_property (const String& property);
 };
 
+} /* namespace scim_skk */
 #endif /* __SCIM_SKK_IMENGINE_H__ */
