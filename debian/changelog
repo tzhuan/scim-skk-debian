@@ -6,6 +6,8 @@ scim-skk (0.5.3-1) UNRELEASED; urgency=medium
   * Maintain package in Debian team on Salsa
   * New upstream version
   * Standards-Version: 4.7.3 (routine-update)
+  * Remove Priority field to comply with Debian Policy 4.7.3 (routine-
+    update)
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 08:10:30 +0100
 
