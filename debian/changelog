@@ -3,6 +3,7 @@ scim-skk (0.5.2-7.4) UNRELEASED; urgency=medium
   * Non-maintainer upload.
   * Fix Homepage
   * Add watch file
+  * Maintain package in Debian team on Salsa
 
  -- Andreas Tille <tille@debian.org>  Wed, 07 Jan 2026 07:53:22 +0100
 
