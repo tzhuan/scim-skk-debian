@@ -3,26 +3,212 @@ Upstream-Name: scim-skk
 Source: https://github.com/scim-im/scim-skk
 
 Files: *
-Copyright: 2004-2010 Jun Mukai <mukai@jmuk.org>
+Copyright: 2004-2006 Jun Mukai <mukai@jmuk.org>
            2004 Hiroyuki Ikezoe
            2004-2005 Takuro Ashie <ashie@homa.ne.jp>
            2004 James Su <suzhe@tsinghua.org.cn>
 License: GPL-2+
+Comment: The romaji-to-kana table in src/conv_table.cpp is, as its
+ comment says, taken from Suikyo and modified by Jun Mukai.
+
+Files: configure
+Copyright: 1992-2023 Free Software Foundation, Inc.
+License: FSFUL
+
+Files: Makefile.in */Makefile.in
+Copyright: 1994-2024 Free Software Foundation, Inc.
+License: FSFULLRWD
+
+Files: aclocal.m4
+Copyright: 1996-2024 Free Software Foundation, Inc.
+           2004 Scott James Remnant <scott@netsplit.com>
+           2012-2015 Dan Nicholson <dbn.lists@gmail.com>
+License: FSFULLRWD and GPL-2+ with Autoconf exception
+Comment: The PKG_* macros come from pkg-config's pkg.m4, which is under
+ GPL-2+ with Autoconf exception; the rest is FSFULLRWD.
 
 Files: m4/*
 Copyright: 1995-2024 Free Software Foundation, Inc.
 License: FSFULLR
- This file is free software; the Free Software Foundation gives
- unlimited permission to copy and/or distribute it, with or without
- modifications, as long as this notice is preserved.
+
+Files: build-aux/config.rpath
+Copyright: 1996-2020 Free Software Foundation, Inc.
+License: FSFULLR
+
+Files: build-aux/ltmain.sh
+Copyright: 1996-2024 Free Software Foundation, Inc.
+           2004-2024 Bootstrap Authors
+License: GPL-2+ or Expat, and GPL-2+ with Libtool exception
+Comment: The libtool part is GPL-2+ with Libtool exception; the shell
+ helper functions from the Bootstrap project are under Expat or GPL-2+.
+
+Files: build-aux/compile build-aux/depcomp build-aux/missing
+Copyright: 1996-2024 Free Software Foundation, Inc.
+License: GPL-2+ with Autoconf exception
+
+Files: build-aux/config.guess build-aux/config.sub
+Copyright: 1992-2024 Free Software Foundation, Inc.
+License: GPL-3+ with Autoconf exception
+
+Files: build-aux/install-sh
+Copyright: 1994 X Consortium
+License: X11 and public-domain
+Comment: "FSF changes to this file are in the public domain."
+
+Files: po/Makefile.in.in
+Copyright: 1995-2000 Ulrich Drepper <drepper@gnu.ai.mit.edu>
+           2000-2020 Free Software Foundation, Inc.
+License: FSFAP
+
+Files: po/remove-potcdate.sin
+Copyright: 2002 Free Software Foundation, Inc.
+License: FSFAP
+
+Files: po/Rules-quot po/insert-header.sin po/quot.sed po/boldquot.sed
+       po/en@quot.header po/en@boldquot.header
+Copyright: 2001-2017 Free Software Foundation, Inc.
+License: FSF-unlimited
 
 Files: debian/*
 Copyright: 2004-2010 Ikuya Awashiro <ikuya@oooug.jp>
+           2008 Peter Eisentraut <petere@debian.org>
+           2012 Nobuhiro Iwamatsu <iwamatsu@debian.org>
+           2022 Boyuan Yang <byang@debian.org>
+           2026 Andreas Tille <tille@debian.org>
+           2026 Tz-Huan Huang <tzhuan@gmail.com>
 License: GPL-2+
 
 License: GPL-2+
- You are free to distribute this software under the terms of
- the GNU General Public License version 2 or later.
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2, or (at your option)
+ any later version.
  .
- On Debian systems, the complete text of the GNU General Public
- License can be found in the file `/usr/share/common-licenses/GPL-2'.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the version 2 of GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-2+ with Libtool exception
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ As a special exception to the GNU General Public License,
+ if you distribute this file as part of a program or library that
+ is built using GNU Libtool, you may include this file under the
+ same distribution terms that you use for the rest of that program.
+ .
+ On Debian systems, the complete text of the version 2 of GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-2+ with Autoconf exception
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2, or (at your option)
+ any later version.
+ .
+ As a special exception to the GNU General Public License, if you
+ distribute this file as part of a program that contains a
+ configuration script generated by Autoconf, you may include it under
+ the same distribution terms that you use for the rest of that program.
+ .
+ On Debian systems, the complete text of the version 2 of GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-3+ with Autoconf exception
+ This file is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ As a special exception to the GNU General Public License, if you
+ distribute this file as part of a program that contains a
+ configuration script generated by Autoconf, you may include it under
+ the same distribution terms that you use for the rest of that
+ program.  This Exception is an additional permission under section 7
+ of the GNU General Public License, version 3 ("GPLv3").
+ .
+ On Debian systems, the complete text of the version 3 of GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-3'.
+
+License: FSFUL
+ This configure script is free software; the Free Software Foundation
+ gives unlimited permission to copy, distribute and modify it.
+
+License: FSFULLR
+ This file is free software; the Free Software Foundation
+ gives unlimited permission to copy and/or distribute it,
+ with or without modifications, as long as this notice is preserved.
+
+License: FSFULLRWD
+ This file is free software; the Free Software Foundation
+ gives unlimited permission to copy and/or distribute it,
+ with or without modifications, as long as this notice is preserved.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY, to the extent permitted by law; without
+ even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ PARTICULAR PURPOSE.
+
+License: FSFAP
+ Copying and distribution of this file, with or without modification,
+ are permitted in any medium without royalty provided the copyright
+ notice and this notice are preserved.  This file is offered as-is,
+ without any warranty.
+
+License: FSF-unlimited
+ This file is free software; the Free Software Foundation gives
+ unlimited permission to use, copy, distribute, and modify it.
+
+License: X11
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so, subject to
+ the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR
+ OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+ OTHER DEALINGS IN THE SOFTWARE.
+ .
+ Except as contained in this notice, the name of the X Consortium shall
+ not be used in advertising or otherwise to promote the sale, use or
+ other dealings in this Software without prior written authorization
+ from the X Consortium.
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so, subject to
+ the following conditions:
+ .
+ The above copyright notice and this permission notice shall be
+ included in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: public-domain
+ FSF changes to this file are in the public domain.

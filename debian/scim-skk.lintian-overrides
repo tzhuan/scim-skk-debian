@@ -1,1 +1,5 @@
-scim-skk: national-encoding *
+# The style files declare their own encoding (Encoding = EUC-JP), which
+# the engine converts with iconv; README.ja is upstream's EUC-JP text.
+scim-skk: national-encoding [usr/share/doc/scim-skk/README.ja]
+scim-skk: national-encoding [usr/share/scim/SKK/style/Default.sty]
+scim-skk: national-encoding [usr/share/scim/SKK/style/azik-skk.sty]
