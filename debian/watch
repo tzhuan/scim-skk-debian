@@ -1,5 +1,5 @@
 Version: 5
 
-Template: Github
-Owner: scim-im
-Project: scim-skk
+Source: https://api.github.com/repos/scim-im/scim-skk/releases
+Matching-Pattern: https://github.com/scim-im/scim-skk/releases/download/[^/]+/scim-skk-@ANY_VERSION@\.tar\.xz
+Searchmode: plain
